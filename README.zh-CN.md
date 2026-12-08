@@ -79,6 +79,6 @@ npm test
 
 ## 许可证
 
-从 `0.2.0` 起，vfx-threejs 按 [PolyForm Shield 1.0.0](LICENSE) 公开提供源码。许可证允许按其条款使用、修改和再分发，并限制使用本软件提供竞争产品或服务。
+从 `0.1.1` 起，vfx-threejs 按 [PolyForm Shield 1.0.0](LICENSE) 公开提供源码。许可证允许按其条款使用、修改和再分发，并限制使用本软件提供竞争产品或服务。
 
 已发布到 npm 的 [`0.1.0`](https://www.npmjs.com/package/vfx-threejs/v/0.1.0) 仍采用 MIT 许可证。

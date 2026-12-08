@@ -79,6 +79,6 @@ The test installs the output of `npm pack` into a fresh project and verifies ZIP
 
 ## License
 
-Starting with `0.2.0`, vfx-threejs is source-available under the [PolyForm Shield License 1.0.0](LICENSE). The license permits use, modification, and redistribution under its terms and restricts use in competing products or services.
+Starting with `0.1.1`, vfx-threejs is source-available under the [PolyForm Shield License 1.0.0](LICENSE). The license permits use, modification, and redistribution under its terms and restricts use in competing products or services.
 
 The published npm release [`0.1.0`](https://www.npmjs.com/package/vfx-threejs/v/0.1.0) remains available under MIT.
