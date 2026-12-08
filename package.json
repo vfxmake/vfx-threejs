@@ -1,0 +1,30 @@
+{
+  "name": "vfx-threejs",
+  "version": "0.2.0",
+  "license": "SEE LICENSE IN LICENSE",
+  "description": "Play exported VFX ZIP packages in a Three.js WebGL scene.",
+  "type": "module",
+  "exports": "./src/index.js",
+  "files": ["src"],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vfxmake/vfx-threejs.git"
+  },
+  "scripts": {
+    "dev": "vite",
+    "test": "node test/playback.test.mjs"
+  },
+  "peerDependencies": {
+    "three": "0.187.0"
+  },
+  "dependencies": {
+    "fflate": "0.8.4",
+    "quarks.core": "0.18.0",
+    "three.quarks": "0.18.0"
+  },
+  "devDependencies": {
+    "playwright-core": "1.60.0",
+    "three": "0.187.0",
+    "vite": "7.3.8"
+  }
+}

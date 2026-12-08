@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>vfx-threejs</title>
+  <link rel="icon" href="data:,">
+  <style>
+    body { margin: 1.5rem auto; padding: 0 1rem; max-width: 48rem; background: #111622; color: #e8f0fb; font: 16px system-ui, sans-serif; }
+    h1 { font-size: 1.4rem; margin: 0 0 1rem; }
+    canvas { display: block; max-width: 100%; height: auto; border: 1px solid #35465d; }
+    .controls { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1rem 0; }
+    button { font: inherit; padding: .35rem .8rem; }
+    output { white-space: pre-wrap; }
+    output:empty { display: none; }
+  </style>
+</head>
+<body>
+  <h1>vfx-threejs</h1>
+  <div id="viewport"></div>
+  <div class="controls">
+    <button type="button" id="play">播放</button>
+    <button type="button" id="pause">暂停</button>
+    <button type="button" id="resume">继续</button>
+    <button type="button" id="stop">停止</button>
+  </div>
+  <output id="status" aria-live="polite">正在加载</output>
+  <script type="module" src="/main.js"></script>
+</body>
+</html>
