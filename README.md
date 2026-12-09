@@ -48,9 +48,9 @@ If your application already has a render loop, call `player.frame(deltaSeconds)`
 
 ## Effect ZIP format
 
-Each archive contains converted Quarks JSON and the resources it references. The default entry is `effect.quarks.json` at the ZIP root. A root `manifest.json` can point to a different entry, for example `{"entry":"effect/effect.quarks.json"}`. The player also accepts a single top-level wrapper directory containing the entry or manifest.
+Each archive contains a Quarks effect and its materials as JSON, plus the resources they reference. Meshes can use binary VFXB or legacy JSON. A root `manifest.json` can specify the effect entry, for example `{"entry":"effect/effect.quarks.json"}`. The default entry is `effect.quarks.json` at the ZIP root or inside a single top-level wrapper directory.
 
-Preserve the converter's relative paths for textures, materials, and meshes, including shared paths declared in `lgpkgResources`. A `standard-resources.json` file beside an effect JSON maps its linked effects and audio to paths within the same archive. The [fountain sample](demo/public/effects/demo.zip) shows a manifest and a shared resource layout.
+Preserve the converter's relative paths for textures, materials, and meshes, including shared paths declared in `lgpkgResources`. A `standard-resources.json` file beside the effect entry maps its linked effects and audio to paths within the same archive. The [fountain sample](demo/public/effects/demo.zip) shows a manifest and a shared resource layout.
 
 The browser fetches the ZIP and decodes textures using Blob URLs. For a cross-origin ZIP, configure CORS on the server that hosts it. If your site uses a Content Security Policy, allow `blob:` in its `img-src` directive.
 

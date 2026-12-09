@@ -1,4 +1,5 @@
 import { QuarksLoader } from 'three.quarks';
+import { parsePackedGeometries } from './packed-geometry.mjs';
 import { standardAssetKey, standardReferences } from './standard-vfx.mjs';
 import {
   CubeTexture, CubeTextureLoader, DataTexture, HalfFloatType, LinearFilter, LoadingManager,
@@ -127,8 +128,8 @@ export async function loadEffectResources(archive, address, signal, ancestors = 
 
     const animations = loader.parseAnimations(source.animations);
     const meshRows = layout ? layout.meshes.map(({ uuid, path }) =>
-      ({ ...archive.json(new URL(path, base)), uuid })) : source.geometries;
-    geometries = loader.parseGeometries(meshRows, loader.parseShapes(source.shapes));
+      ({ ...archive.mesh(new URL(path, base)), uuid })) : source.geometries;
+    geometries = parsePackedGeometries(loader, meshRows, loader.parseShapes(source.shapes));
     textures = loader.parseTextures(source.textures, images);
     for (const { uuid, image } of source.textures ?? []) {
       const levels = hdr.get(image);

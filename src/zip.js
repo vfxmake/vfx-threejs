@@ -1,4 +1,5 @@
 import { strFromU8, unzipSync } from 'fflate';
+import { decodeVfxBinary } from './runtime/binary-data.mjs';
 
 const root = new URL('https://vfx-package.invalid/archive/');
 const defaultEntry = 'effect.quarks.json';
@@ -30,8 +31,7 @@ function entryURL(files, readJson) {
     const folders = new Set([...files.keys()].filter(name => name.includes('/')).map(name => name.split('/')[0]));
     if (folders.size === 1) folder = new URL(encodeURIComponent([...folders][0]) + '/', root);
   }
-  const manifestURL = new URL('manifest.json', folder);
-  const manifest = readJson(manifestURL, true);
+  const manifest = readJson(new URL('manifest.json', folder), true);
   if (manifest !== undefined && (!manifest || typeof manifest !== 'object' || Array.isArray(manifest)))
     throw new Error('Invalid VFX ZIP manifest.');
   const entry = manifest?.entry ?? defaultEntry;
@@ -54,6 +54,7 @@ export async function openZip(input, signal) {
   signal.throwIfAborted();
   const files = unpack(new Uint8Array(buffer));
   const imageURLs = new Map();
+  const readMeshes = new WeakSet();
 
   function read(address, optional = false) {
     const path = memberPath(address);
@@ -65,10 +66,17 @@ export async function openZip(input, signal) {
     const content = read(address, optional);
     return content && JSON.parse(strFromU8(content).replace(/^\uFEFF/, ''));
   }
-
   return {
     entry: entryURL(files, json),
     json,
+    mesh(address) {
+      if (!address.pathname.endsWith('.vfxb')) return json(address);
+      const content = read(address);
+      // Distinct geometry UUIDs can refer to the same ZIP member. Keep their mutable buffers independent.
+      const mesh = decodeVfxBinary(readMeshes.has(content) ? content.slice() : content);
+      readMeshes.add(content);
+      return mesh;
+    },
     bytes(address) {
       return read(address).slice().buffer;
     },

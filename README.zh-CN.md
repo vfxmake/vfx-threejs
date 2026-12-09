@@ -48,9 +48,9 @@ renderer.setAnimationLoop(nowMs => {
 
 ## 特效 ZIP 格式
 
-每个 ZIP 包含转换后的 Quarks JSON 及其引用的资源。默认入口为压缩包根目录的 `effect.quarks.json`。也可用根目录的 `manifest.json` 指定入口，例如 `{"entry":"effect/effect.quarks.json"}`。入口和清单也可以放在最外层的单个目录下。
+每个 ZIP 包含 Quarks 特效及其引用的资源。特效和材质使用 JSON，网格支持二进制 VFXB 和旧版 JSON。根目录的 `manifest.json` 可以指定入口，例如 `{"entry":"effect/effect.quarks.json"}`。默认入口为 ZIP 根目录或单个外层目录下的 `effect.quarks.json`。
 
-请保留转换产物里贴图、材质和网格的相对路径，包括 `lgpkgResources` 声明的共享资源路径。特效 JSON 旁的 `standard-resources.json` 用于将关联特效和音频映射到同一个 ZIP 的文件。[粒子喷泉示例](demo/public/effects/demo.zip) 包含入口清单和共享资源。
+请保留转换产物里贴图、材质和网格的相对路径，包括 `lgpkgResources` 声明的共享资源路径。特效入口旁的 `standard-resources.json` 用于将关联特效和音频映射到同一个 ZIP 的文件。[粒子喷泉示例](demo/public/effects/demo.zip) 包含入口清单和共享资源。
 
 浏览器会请求 ZIP，并通过 Blob URL 加载贴图。跨域获取 ZIP 时，在托管 ZIP 的服务端启用 CORS。网站启用内容安全策略时，请在 `img-src` 指令中允许 `blob:`。
 
